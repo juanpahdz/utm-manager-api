@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_ingresses",
+  "info": {
+    "singularName": "contact-ingress",
+    "pluralName": "contact-ingresses",
+    "displayName": "Contact Ingress",
+    "description": "History of contact arrivals with detected UTM parameters"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ingressDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "contactId": {
+      "type": "string"
+    },
+    "contactName": {
+      "type": "string",
+      "required": true
+    },
+    "contactEmail": {
+      "type": "email",
+      "required": true
+    },
+    "contactPhone": {
+      "type": "string"
+    },
+    "detectedUtms": {
+      "type": "json",
+      "required": true
+    },
+    "appliedRule": {
+      "type": "string"
+    },
+    "ruleId": {
+      "type": "string"
+    },
+    "assignedUtms": {
+      "type": "json"
+    },
+    "autoApplied": {
+      "type": "boolean",
+      "default": false
+    },
+    "source": {
+      "type": "string",
+      "required": true
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}

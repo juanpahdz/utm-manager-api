@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "utm_combinations",
+  "info": {
+    "singularName": "utm-combination",
+    "pluralName": "utm-combinations",
+    "displayName": "UTM Combination",
+    "description": "Unique sets of detected UTM input field values"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fields": {
+      "type": "json",
+      "required": true
+    },
+    "count": {
+      "type": "integer",
+      "default": 0
+    },
+    "lastSeen": {
+      "type": "datetime"
+    },
+    "hash": {
+      "type": "string",
+      "unique": true
+    },
+    "outputValues": {
+      "type": "json"
+    },
+    "mappingRule": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::mapping-rule.mapping-rule"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}

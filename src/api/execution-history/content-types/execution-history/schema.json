@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "execution_histories",
+  "info": {
+    "singularName": "execution-history",
+    "pluralName": "execution-histories",
+    "displayName": "Execution History",
+    "description": "Log of mapping rule executions (single and bulk)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "executionDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "executedBy": {
+      "type": "string",
+      "required": true
+    },
+    "ruleName": {
+      "type": "string",
+      "required": true
+    },
+    "ruleId": {
+      "type": "string"
+    },
+    "affectedCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "inputCombination": {
+      "type": "json"
+    },
+    "outputValues": {
+      "type": "json"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["success", "partial", "failed"],
+      "default": "success"
+    },
+    "affectedContactIds": {
+      "type": "json"
+    },
+    "executionType": {
+      "type": "enumeration",
+      "enum": ["single", "bulk"],
+      "default": "single"
+    },
+    "errorMessage": {
+      "type": "string"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}

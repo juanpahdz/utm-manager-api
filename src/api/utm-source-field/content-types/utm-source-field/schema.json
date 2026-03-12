@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "utm_source_fields",
+  "info": {
+    "singularName": "utm-source-field",
+    "pluralName": "utm-source-fields",
+    "displayName": "UTM Source Field",
+    "description": "Raw UTM fields detected from CRM traffic"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "fieldType": {
+      "type": "string",
+      "default": "detected"
+    },
+    "count": {
+      "type": "integer",
+      "default": 0
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}

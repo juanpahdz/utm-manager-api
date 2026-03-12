@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "custom_utm_fields",
+  "info": {
+    "singularName": "custom-utm-field",
+    "pluralName": "custom-utm-fields",
+    "displayName": "Custom UTM Field",
+    "description": "Tenant-configurable output field definitions"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "displayName": {
+      "type": "string",
+      "required": true
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "fieldType": {
+      "type": "enumeration",
+      "enum": ["text", "select"],
+      "default": "text"
+    },
+    "defaultValue": {
+      "type": "string"
+    },
+    "options": {
+      "type": "json"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}

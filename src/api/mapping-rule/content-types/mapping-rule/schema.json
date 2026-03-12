@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mapping_rules",
+  "info": {
+    "singularName": "mapping-rule",
+    "pluralName": "mapping-rules",
+    "displayName": "Mapping Rule",
+    "description": "Connects input UTM combinations to standardized output values"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "inputCombination": {
+      "type": "json",
+      "required": true
+    },
+    "outputValues": {
+      "type": "json",
+      "required": true
+    },
+    "priority": {
+      "type": "integer",
+      "default": 0
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}
