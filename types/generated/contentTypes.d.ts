@@ -362,51 +362,6 @@ export interface AdminUser extends Schema.CollectionType {
   };
 }
 
-export interface ApiContactIngressContactIngress extends Schema.CollectionType {
-  collectionName: 'contact_ingresses';
-  info: {
-    description: 'History of contact arrivals with detected UTM parameters';
-    displayName: 'Contact Ingress';
-    pluralName: 'contact-ingresses';
-    singularName: 'contact-ingress';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    appliedRule: Attribute.String;
-    assignedUtms: Attribute.JSON;
-    autoApplied: Attribute.Boolean & Attribute.DefaultTo<false>;
-    contactEmail: Attribute.Email & Attribute.Required;
-    contactId: Attribute.String;
-    contactName: Attribute.String & Attribute.Required;
-    contactPhone: Attribute.String;
-    createdAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
-      'api::contact-ingress.contact-ingress',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    detectedUtms: Attribute.JSON & Attribute.Required;
-    ingressDate: Attribute.DateTime & Attribute.Required;
-    ruleId: Attribute.String;
-    source: Attribute.String & Attribute.Required;
-    tenant: Attribute.Relation<
-      'api::contact-ingress.contact-ingress',
-      'manyToOne',
-      'api::tenant.tenant'
-    >;
-    updatedAt: Attribute.DateTime;
-    updatedBy: Attribute.Relation<
-      'api::contact-ingress.contact-ingress',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
 export interface ApiContactContact extends Schema.CollectionType {
   collectionName: 'contacts';
   info: {
@@ -426,7 +381,18 @@ export interface ApiContactContact extends Schema.CollectionType {
       'admin::user'
     > &
       Attribute.Private;
-    email: Attribute.Email & Attribute.Required;
+    email: Attribute.Email;
+    firstUtmCombination: Attribute.Relation<
+      'api::contact.contact',
+      'manyToOne',
+      'api::utm-combination.utm-combination'
+    >;
+    ghlId: Attribute.String & Attribute.Unique;
+    lastUtmCombination: Attribute.Relation<
+      'api::contact.contact',
+      'manyToOne',
+      'api::utm-combination.utm-combination'
+    >;
     name: Attribute.String & Attribute.Required;
     phone: Attribute.String;
     tags: Attribute.JSON;
@@ -442,12 +408,6 @@ export interface ApiContactContact extends Schema.CollectionType {
       'admin::user'
     > &
       Attribute.Private;
-    utmCombination: Attribute.Relation<
-      'api::contact.contact',
-      'manyToOne',
-      'api::utm-combination.utm-combination'
-    >;
-    utmFields: Attribute.JSON;
   };
 }
 
@@ -493,50 +453,155 @@ export interface ApiCustomUtmFieldCustomUtmField extends Schema.CollectionType {
   };
 }
 
-export interface ApiExecutionHistoryExecutionHistory
-  extends Schema.CollectionType {
-  collectionName: 'execution_histories';
+export interface ApiEventEvent extends Schema.CollectionType {
+  collectionName: 'events';
   info: {
-    description: 'Log of mapping rule executions (single and bulk)';
-    displayName: 'Execution History';
-    pluralName: 'execution-histories';
-    singularName: 'execution-history';
+    description: 'Per-contact event log: ingress, sync, push results';
+    displayName: 'Event';
+    pluralName: 'events';
+    singularName: 'event';
   };
   options: {
     draftAndPublish: false;
   };
   attributes: {
-    affectedContactIds: Attribute.JSON;
-    affectedCount: Attribute.Integer & Attribute.DefaultTo<0>;
+    contactGhlId: Attribute.String;
+    contactName: Attribute.String;
     createdAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
-      'api::execution-history.execution-history',
+      'api::event.event',
       'oneToOne',
       'admin::user'
     > &
       Attribute.Private;
-    errorMessage: Attribute.String;
-    executedBy: Attribute.String & Attribute.Required;
-    executionDate: Attribute.DateTime & Attribute.Required;
-    executionType: Attribute.Enumeration<['single', 'bulk']> &
-      Attribute.DefaultTo<'single'>;
-    inputCombination: Attribute.JSON;
+    description: Attribute.Text;
+    error: Attribute.Text;
+    eventDate: Attribute.DateTime & Attribute.Required;
+    eventType: Attribute.Enumeration<['ingress', 'sync', 'push']> &
+      Attribute.Required;
+    execution: Attribute.Relation<
+      'api::event.event',
+      'manyToOne',
+      'api::execution.execution'
+    >;
+    firstAttributionFields: Attribute.JSON;
+    firstMatched: Attribute.Boolean & Attribute.DefaultTo<false>;
+    firstSynced: Attribute.Enumeration<['new', 'existing', 'none']>;
+    lastAttributionFields: Attribute.JSON;
+    lastMatched: Attribute.Boolean & Attribute.DefaultTo<false>;
+    lastSynced: Attribute.Enumeration<['new', 'existing', 'none']>;
     outputValues: Attribute.JSON;
-    ruleId: Attribute.String;
-    ruleName: Attribute.String & Attribute.Required;
-    status: Attribute.Enumeration<['success', 'partial', 'failed']> &
+    status: Attribute.Enumeration<['success', 'partial', 'failed', 'skipped']> &
       Attribute.DefaultTo<'success'>;
     tenant: Attribute.Relation<
-      'api::execution-history.execution-history',
+      'api::event.event',
       'manyToOne',
       'api::tenant.tenant'
     >;
     updatedAt: Attribute.DateTime;
     updatedBy: Attribute.Relation<
-      'api::execution-history.execution-history',
+      'api::event.event',
       'oneToOne',
       'admin::user'
     > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiExecutionExecution extends Schema.CollectionType {
+  collectionName: 'executions';
+  info: {
+    description: 'Groups related events from a single operation (sync, push, bulk push)';
+    displayName: 'Execution';
+    pluralName: 'executions';
+    singularName: 'execution';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    affectedCount: Attribute.Integer & Attribute.DefaultTo<0>;
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::execution.execution',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    description: Attribute.Text;
+    events: Attribute.Relation<
+      'api::execution.execution',
+      'oneToMany',
+      'api::event.event'
+    >;
+    executedBy: Attribute.String;
+    executionDate: Attribute.DateTime & Attribute.Required;
+    executionType: Attribute.Enumeration<['single_push', 'bulk_push', 'sync']> &
+      Attribute.Required;
+    failCount: Attribute.Integer & Attribute.DefaultTo<0>;
+    inputCombination: Attribute.JSON;
+    outputValues: Attribute.JSON;
+    ruleName: Attribute.String;
+    skippedCount: Attribute.Integer & Attribute.DefaultTo<0>;
+    status: Attribute.Enumeration<
+      [
+        'pending',
+        'fetching',
+        'processing',
+        'success',
+        'partial',
+        'failed',
+        'skipped'
+      ]
+    > &
+      Attribute.DefaultTo<'pending'>;
+    successCount: Attribute.Integer & Attribute.DefaultTo<0>;
+    tenant: Attribute.Relation<
+      'api::execution.execution',
+      'manyToOne',
+      'api::tenant.tenant'
+    >;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<
+      'api::execution.execution',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiLogLog extends Schema.CollectionType {
+  collectionName: 'logs';
+  info: {
+    description: 'Structured application logs for debugging and auditing';
+    displayName: 'Log';
+    pluralName: 'logs';
+    singularName: 'log';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<'api::log.log', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+    duration: Attribute.Integer;
+    level: Attribute.Enumeration<['debug', 'info', 'warn', 'error']> &
+      Attribute.Required &
+      Attribute.DefaultTo<'info'>;
+    message: Attribute.Text & Attribute.Required;
+    meta: Attribute.JSON;
+    source: Attribute.String & Attribute.Required;
+    stack: Attribute.Text;
+    tenant: Attribute.Relation<
+      'api::log.log',
+      'manyToOne',
+      'api::tenant.tenant'
+    >;
+    timestamp: Attribute.DateTime & Attribute.Required;
+    updatedAt: Attribute.DateTime;
+    updatedBy: Attribute.Relation<'api::log.log', 'oneToOne', 'admin::user'> &
       Attribute.Private;
   };
 }
@@ -639,6 +704,7 @@ export interface ApiUtmCombinationUtmCombination extends Schema.CollectionType {
       'manyToOne',
       'api::mapping-rule.mapping-rule'
     >;
+    matchType: Attribute.Enumeration<['exact', 'wildcard']>;
     outputValues: Attribute.JSON;
     tenant: Attribute.Relation<
       'api::utm-combination.utm-combination',
@@ -1128,10 +1194,11 @@ declare module '@strapi/types' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
-      'api::contact-ingress.contact-ingress': ApiContactIngressContactIngress;
       'api::contact.contact': ApiContactContact;
       'api::custom-utm-field.custom-utm-field': ApiCustomUtmFieldCustomUtmField;
-      'api::execution-history.execution-history': ApiExecutionHistoryExecutionHistory;
+      'api::event.event': ApiEventEvent;
+      'api::execution.execution': ApiExecutionExecution;
+      'api::log.log': ApiLogLog;
       'api::mapping-rule.mapping-rule': ApiMappingRuleMappingRule;
       'api::tenant.tenant': ApiTenantTenant;
       'api::utm-combination.utm-combination': ApiUtmCombinationUtmCombination;

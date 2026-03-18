@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "events",
+  "info": {
+    "singularName": "event",
+    "pluralName": "events",
+    "displayName": "Event",
+    "description": "Per-contact event log: ingress, sync, push results"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "eventType": {
+      "type": "enumeration",
+      "enum": ["ingress", "sync", "push"],
+      "required": true
+    },
+    "eventDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "contactName": {
+      "type": "string"
+    },
+    "contactGhlId": {
+      "type": "string"
+    },
+    "firstAttributionFields": {
+      "type": "json"
+    },
+    "lastAttributionFields": {
+      "type": "json"
+    },
+    "firstSynced": {
+      "type": "enumeration",
+      "enum": ["new", "existing", "none"]
+    },
+    "lastSynced": {
+      "type": "enumeration",
+      "enum": ["new", "existing", "none"]
+    },
+    "firstMatched": {
+      "type": "boolean",
+      "default": false
+    },
+    "lastMatched": {
+      "type": "boolean",
+      "default": false
+    },
+    "outputValues": {
+      "type": "json"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["success", "partial", "failed", "skipped"],
+      "default": "success"
+    },
+    "error": {
+      "type": "text"
+    },
+    "execution": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::execution.execution",
+      "inversedBy": "events"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}

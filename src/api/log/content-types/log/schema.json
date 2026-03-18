@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "logs",
+  "info": {
+    "singularName": "log",
+    "pluralName": "logs",
+    "displayName": "Log",
+    "description": "Structured application logs for debugging and auditing"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "level": {
+      "type": "enumeration",
+      "enum": ["debug", "info", "warn", "error"],
+      "required": true,
+      "default": "info"
+    },
+    "source": {
+      "type": "string",
+      "required": true
+    },
+    "message": {
+      "type": "text",
+      "required": true
+    },
+    "meta": {
+      "type": "json"
+    },
+    "stack": {
+      "type": "text"
+    },
+    "duration": {
+      "type": "integer"
+    },
+    "timestamp": {
+      "type": "datetime",
+      "required": true
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}

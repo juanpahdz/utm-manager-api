@@ -30,6 +30,11 @@
     "outputValues": {
       "type": "json"
     },
+    "matchType": {
+      "type": "enumeration",
+      "enum": ["exact", "wildcard"],
+      "default": null
+    },
     "mappingRule": {
       "type": "relation",
       "relation": "manyToOne",

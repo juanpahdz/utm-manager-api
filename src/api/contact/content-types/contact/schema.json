@@ -12,24 +12,29 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "ghlId": {
+      "type": "string",
+      "unique": true
+    },
     "name": {
       "type": "string",
       "required": true
     },
     "email": {
-      "type": "email",
-      "required": true
+      "type": "email"
     },
     "phone": {
       "type": "string"
     },
-    "utmFields": {
-      "type": "json"
-    },
     "tags": {
       "type": "json"
     },
-    "utmCombination": {
+    "firstUtmCombination": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::utm-combination.utm-combination"
+    },
+    "lastUtmCombination": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::utm-combination.utm-combination"

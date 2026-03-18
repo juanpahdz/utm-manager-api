@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "executions",
+  "info": {
+    "singularName": "execution",
+    "pluralName": "executions",
+    "displayName": "Execution",
+    "description": "Groups related events from a single operation (sync, push, bulk push)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "executionType": {
+      "type": "enumeration",
+      "enum": ["single_push", "bulk_push", "sync"],
+      "required": true
+    },
+    "executionDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "executedBy": {
+      "type": "string"
+    },
+    "ruleName": {
+      "type": "string"
+    },
+    "inputCombination": {
+      "type": "json"
+    },
+    "outputValues": {
+      "type": "json"
+    },
+    "affectedCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "successCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "failCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "skippedCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "fetching",
+        "processing",
+        "success",
+        "partial",
+        "failed",
+        "skipped"
+      ],
+      "default": "pending"
+    },
+    "events": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::event.event",
+      "mappedBy": "execution"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant"
+    }
+  }
+}
